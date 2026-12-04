@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="theme-color" content="#123d2b">
+
+    <title>Uplift Admin | Product Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js" defer></script>
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+
+    <main id="loginScreen" class="login-screen">
+
+        <div class="login-card">
+
+            <a href="index.html" class="brand">
+                <span class="brand-symbol">U</span>
+
+                <span class="brand-text">
+                    <strong>UPLIFT</strong>
+                    <small>STITCHES & COLLECTIONS</small>
+                </span>
+            </a>
+
+            <div class="login-heading">
+                <span class="eyebrow">PRIVATE ADMINISTRATION</span>
+
+                <h1>Welcome back.</h1>
+
+                <p>
+                    Sign in to manage your products and collections.
+                </p>
+            </div>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">Email address</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="loginButton" class="button button-primary">
+                    Sign In
+                </button>
+
+                <p id="loginMessage" class="message" role="status"></p>
+
+            </form>
+
+            <a href="index.html" class="back-link">
+                ← Return to website
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- ADMIN DASHBOARD -->
+
+    <div id="dashboardScreen" class="dashboard-screen hidden">
+
+        <aside class="sidebar">
+
+            <a href="index.html" class="brand sidebar-brand">
+                <span class="brand-symbol">U</span>
+
+                <span class="brand-text">
+                    <strong>UPLIFT</strong>
+                    <small>ADMINISTRATION</small>
+                </span>
+            </a>
+
+            <div class="sidebar-label">MANAGEMENT</div>
+
+            <a href="#overview" class="sidebar-link active">
+                <span>▦</span>
+                Overview
+            </a>
+
+            <a href="#products" class="sidebar-link">
+                <span>◇</span>
+                Products
+            </a>
+
+            <a href="index.html" class="sidebar-link">
+                <span>↗</span>
+                View Website
+            </a>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+                    <span class="profile-icon">U</span>
+
+                    <div>
+                        <strong>Uplift Owner</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    ↪ Sign Out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div>
+                    <span class="eyebrow">UPLIFT MANAGEMENT</span>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <a href="index.html" target="_blank" class="view-site-button">
+                    View Website ↗
+                </a>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+
+            <section id="overview" class="overview-section">
+
+                <div class="welcome-banner">
+
+                    <div>
+                        <span>WELCOME TO YOUR STORE</span>
+
+                        <h2>Manage your collections with ease.</h2>
+
+                        <p>
+                            Keep your fashion and kitchen collections
+                            fresh and up to date.
+                        </p>
+                    </div>
+
+                    <div class="welcome-decoration">U</div>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>Total Products</span>
+                        <strong id="totalProducts">0</strong>
+                        <small>All products in your catalogue</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Published</span>
+                        <strong id="activeProducts">0</strong>
+                        <small>Visible on your website</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Out of Stock</span>
+                        <strong id="outOfStockProducts">0</strong>
+                        <small>Products marked unavailable</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Pre-order</span>
+                        <strong id="preorderProducts">0</strong>
+                        <small>Products accepting pre-orders</small>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRODUCT MANAGEMENT -->
+
+            <section id="products" class="products-section">
+
+                <div class="section-title">
+
+                    <div>
+                        <span class="eyebrow">YOUR CATALOGUE</span>
+                        <h2>Manage Products</h2>
+                        <p>Add, update or remove products from your store.</p>
+                    </div>
+
+                    <button id="addProductButton" class="button button-primary">
+                        + Add New Product
+                    </button>
+
+                </div>
+
+
+                <div class="product-toolbar">
+
+                    <input
+                        type="search"
+                        id="productSearch"
+                        placeholder="Search products..."
+                    >
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="corporate">Corporate Wear</option>
+                        <option value="casual">Casual Wear</option>
+                        <option value="girls">Girls' Fashion</option>
+                        <option value="kitchen">Kitchen</option>
+                    </select>
+
+                    <select id="visibilityFilter">
+                        <option value="all">All Visibility</option>
+                        <option value="active">Published</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+
+                </div>
+
+
+                <div id="productList" class="admin-product-list">
+
+                    <div class="admin-loading">
+                        Loading your products...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- PRODUCT FORM MODAL -->
+
+    <div id="productModal" class="modal hidden">
+
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+
+        <div class="modal-panel">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="eyebrow">PRODUCT MANAGEMENT</span>
+                    <h2 id="modalTitle">Add New Product</h2>
+                </div>
+
+                <button id="closeModalButton" class="close-modal" aria-label="Close">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="productName">Product Name *</label>
+
+                        <input
+                            type="text"
+                            id="productName"
+                            maxlength="150"
+                            placeholder="e.g. Elegant Corporate Dress"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="productDescription">Description</label>
+
+                        <textarea
+                            id="productDescription"
+                            rows="4"
+                            maxlength="2000"
+                            placeholder="Describe this product..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productCategory">Category *</label>
+
+                        <select id="productCategory" required>
+                            <option value="corporate">Corporate Wear</option>
+                            <option value="casual">Casual Wear</option>
+                            <option value="girls">Girls' Fashion</option>
+                            <option value="kitchen">Kitchen</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productPrice">Price</label>
+
+                        <input
+                            type="number"
+                            id="productPrice"
+                            min="0"
+                            step="0.01"
+                            placeholder="e.g. 25000"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productCurrency">Currency</label>
+
+                        <select id="productCurrency">
+                            <option value="NGN">NGN - Naira</option>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="GHS">GHS - Ghana Cedi</option>
+                            <option value="KES">KES - Kenyan Shilling</option>
+                            <option value="ZAR">ZAR - South African Rand</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productAvailability">Availability</label>
+
+                        <select id="productAvailability">
+                            <option value="available">Available</option>
+                            <option value="out_of_stock">Out of Stock</option>
+                            <option value="preorder">Pre-order</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="productSizes">Sizes (optional)</label>
+
+                        <input
+                            type="text"
+                            id="productSizes"
+                            placeholder="e.g. S, M, L, XL, XXL"
+                        >
+
+                        <small>Separate sizes with commas.</small>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="productImage">Product Photograph</label>
+
+                        <input
+                            type="file"
+                            id="productImage"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <small>
+                            JPG, PNG or WebP. Maximum file size: 5 MB.
+                        </small>
+
+                        <div id="imagePreview" class="image-preview hidden"></div>
+
+                    </div>
+
+
+                    <div class="form-group full-width checkbox-group">
+
+                        <input
+                            type="checkbox"
+                            id="productActive"
+                            checked
+                        >
+
+                        <label for="productActive">
+                            Publish this product on the website
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div id="formMessage" class="message" role="status"></div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        id="cancelProductButton"
+                        class="button button-secondary"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="saveProductButton"
+                        class="button button-primary"
+                    >
+                        Save Product
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+</body>
+  </html>
