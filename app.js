@@ -362,9 +362,11 @@ async function loadPromotions() {
 
         if (error) throw error;
 
-        container.replaceChildren();
+        if (!data || !data.length) {
+    return;
+}
 
-        if (!data || !data.length) return;
+container.replaceChildren();
 
         data.forEach(promotion => {
 
