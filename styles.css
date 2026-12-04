@@ -2147,3 +2147,13 @@ textarea:focus-visible {
     }
 
 }
+
+/* AUTHENTIC CUSTOMER TESTIMONIALS */
+
+.testimonial-quote-mark {
+    font-family: "Playfair Display", serif;
+    font-size: 4rem;
+    line-height: 0.8;
+    color: var(--gold, #b99a5b);
+    margin-bottom: 12px;
+}
