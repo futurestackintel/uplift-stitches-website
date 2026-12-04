@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#123d2b">
+
+    <title>Share Your Experience | Uplift Stitches & Collections</title>
+
+    <meta
+        name="description"
+        content="Share your experience with Uplift Stitches & Collections. Your feedback means a lot to us."
+    >
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/images/uplift-favicon.png"
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="review.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js" defer></script>
+    <script src="review.js" defer></script>
+</head>
+
+<body>
+
+    <header class="review-header">
+
+        <a href="index.html" class="review-brand">
+            <img
+                src="assets/images/uplift-logo.jpg"
+                alt="Uplift Stitches & Collections"
+            >
+        </a>
+
+        <a href="index.html" class="back-link">
+            ← Back to website
+        </a>
+
+    </header>
+
+
+    <main class="review-main">
+
+        <section class="review-card">
+
+            <div class="review-intro">
+
+                <span class="eyebrow">YOUR EXPERIENCE MATTERS</span>
+
+                <h1>
+                    We'd love to hear
+                    <span>from you.</span>
+                </h1>
+
+                <p>
+                    Thank you for choosing Uplift Stitches & Collections.
+                    Your feedback helps us grow and serve you better.
+                </p>
+
+            </div>
+
+
+            <form id="customerReviewForm">
+
+                <div class="form-group">
+
+                    <label for="customerName">
+                        Your Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        maxlength="100"
+                        autocomplete="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        How would you rate your experience? *
+                    </label>
+
+                    <div class="rating-options" role="radiogroup" aria-label="Rating">
+
+                        <label>
+                            <input type="radio" name="rating" value="1" required>
+                            <span>★</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="rating" value="2">
+                            <span>★</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="rating" value="3">
+                            <span>★</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="rating" value="4">
+                            <span>★</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="rating" value="5">
+                            <span>★</span>
+                        </label>
+
+                    </div>
+
+                    <small class="field-hint">
+                        Select from 1 to 5 stars.
+                    </small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reviewTitle">
+                        Review Title
+                        <span>(Optional)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reviewTitle"
+                        maxlength="120"
+                        placeholder="Give your review a short title"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reviewSubject">
+                        What did you purchase?
+                        <span>(Optional)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reviewSubject"
+                        maxlength="120"
+                        placeholder="e.g. Corporate outfit, kitchen utensils..."
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reviewMessage">
+                        Tell us about your experience *
+                    </label>
+
+                    <textarea
+                        id="reviewMessage"
+                        rows="6"
+                        minlength="15"
+                        maxlength="1200"
+                        placeholder="Share your honest experience with us..."
+                        required
+                    ></textarea>
+
+                    <small class="field-hint">
+                        Minimum 15 characters.
+                    </small>
+
+                </div>
+
+
+                <!-- SPAM TRAP: REAL CUSTOMERS SHOULD LEAVE THIS EMPTY -->
+
+                <div class="website-field" aria-hidden="true">
+                    <label for="website">Leave this field empty</label>
+                    <input
+                        type="text"
+                        id="website"
+                        tabindex="-1"
+                        autocomplete="off"
+                    >
+                </div>
+
+
+                <p
+                    id="reviewFormMessage"
+                    class="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+
+                <button
+                    type="submit"
+                    id="submitReviewButton"
+                    class="submit-button"
+                >
+                    Submit My Review
+                </button>
+
+
+                <p class="privacy-note">
+                    Your review will be checked by the Uplift team before
+                    it appears publicly on the website.
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <footer class="review-footer">
+        <p>
+            © <span id="reviewYear"></span>
+            Uplift Stitches & Collections.
+            Thank you for being part of our journey.
+        </p>
+    </footer>
+
+</body>
+</html>
