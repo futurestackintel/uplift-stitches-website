@@ -376,8 +376,16 @@ async function loadTestimonials() {
         }
 
         if (!data || !data.length) {
-            return;
-        }
+
+    container.innerHTML = `
+        <div class="empty-message">
+            We look forward to sharing our customers' experiences here.
+        </div>
+    `;
+
+    return;
+
+}
 
         container.innerHTML = data.map(testimonial => {
 
