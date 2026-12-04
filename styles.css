@@ -2157,3 +2157,20 @@ textarea:focus-visible {
     color: var(--gold, #b99a5b);
     margin-bottom: 12px;
 }
+
+/* WHATSAPP BUTTON — CLEAR NETLIFY BADGE */
+
+.whatsapp-float {
+    right: auto;
+    left: 22px;
+    bottom: 22px;
+}
+
+/* MOBILE POSITIONING */
+
+@media (max-width: 600px) {
+    .whatsapp-float {
+        left: 16px;
+        bottom: 18px;
+    }
+}
