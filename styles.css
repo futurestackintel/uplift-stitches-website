@@ -2171,6 +2171,7 @@ textarea:focus-visible {
 @media (max-width: 600px) {
     .whatsapp-float {
         left: 16px;
-        bottom: 18px;
+        right: auto;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     }
 }
