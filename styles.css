@@ -1778,3 +1778,77 @@ textarea:focus-visible {
     }
 
 }
+
+/* PRODUCT AVAILABILITY AND IMAGE POLISH */
+
+.product-image {
+    isolation: isolate;
+}
+
+.product-image img {
+    display: block;
+}
+
+.product-image img[hidden],
+.product-image-placeholder[hidden] {
+    display: none;
+}
+
+.availability-badge {
+    position: absolute;
+    z-index: 2;
+    top: 13px;
+    left: 13px;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.availability-out_of_stock {
+    background: #f8e9e7;
+    color: #9a3930;
+}
+
+.availability-preorder {
+    background: #f4eddd;
+    color: #80602b;
+}
+
+.product-sizes {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.product-sizes strong {
+    color: var(--green);
+    margin-right: 4px;
+}
+
+.product-order {
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.product-order:hover {
+    color: var(--gold);
+    border-color: var(--green);
+}
+
+@media (max-width: 760px) {
+
+    .product-image {
+        height: 230px;
+    }
+
+    .availability-badge {
+        top: 9px;
+        left: 9px;
+        font-size: 8px;
+        padding: 6px 8px;
+    }
+
+}
