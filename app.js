@@ -55,14 +55,25 @@ function formatPrice(price, currency = "NGN") {
         return "";
     }
 
+    const supportedCurrencies = [
+        "NGN",
+        "USD",
+        "GHS",
+        "KES",
+        "ZAR"
+    ];
+
+    const safeCurrency = supportedCurrencies.includes(currency)
+        ? currency
+        : "NGN";
+
     return new Intl.NumberFormat("en-NG", {
         style: "currency",
-        currency: currency || "NGN",
+        currency: safeCurrency,
         maximumFractionDigits: 2
     }).format(amount);
 
 }
-
 
 /* WHATSAPP ORDER LINK */
 
@@ -331,6 +342,8 @@ function showProductError() {
 
 /* LOAD PROMOTIONS */
 
+/* LOAD PROMOTIONS */
+
 async function loadPromotions() {
 
     if (!supabaseClient) return;
@@ -347,55 +360,119 @@ async function loadPromotions() {
             .eq("is_active", true)
             .order("display_order", { ascending: true });
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
-        if (!data || !data.length) {
-            return;
-        }
+        container.replaceChildren();
 
-        container.innerHTML = data.map(promotion => {
+        if (!data || !data.length) return;
 
-            const title = escapeHTML(promotion.title);
-            const subtitle = escapeHTML(promotion.subtitle || "");
-            const buttonText = escapeHTML(
-                promotion.button_text || "Explore Collection"
-            );
+        data.forEach(promotion => {
+
+            const card = document.createElement("article");
+            card.className = "featured-card";
+
+            if (promotion.image_url) {
+
+                try {
+
+                    const imageUrl = new URL(
+                        promotion.image_url,
+                        window.location.origin
+                    );
+
+                    if (
+                        ["https:", "http:"].includes(imageUrl.protocol)
+                    ) {
+
+                        card.style.backgroundImage =
+                            `linear-gradient(0deg, rgba(8,35,23,.9), rgba(8,35,23,.12)), url("${imageUrl.href}")`;
+
+                        card.style.backgroundSize = "cover";
+                        card.style.backgroundPosition = "center";
+
+                    }
+
+                } catch (error) {
+
+                    console.warn("Invalid promotion image URL.");
+
+                }
+
+            }
+
+            const content = document.createElement("div");
+            content.className = "featured-card-content";
+
+            const eyebrow = document.createElement("span");
+            eyebrow.textContent = "THE UPLIFT SELECTION";
+
+            const title = document.createElement("h3");
+            title.textContent = promotion.title || "";
+
+            const subtitle = document.createElement("p");
+            subtitle.textContent = promotion.subtitle || "";
+
+            const button = document.createElement("a");
+
+            button.textContent =
+                `${promotion.button_text || "Explore Collection"} →`;
 
             const rawLink = String(
                 promotion.button_link || "#fashion"
+            ).trim();
+
+            if (rawLink.startsWith("#")) {
+
+                button.href = rawLink;
+
+            } else {
+
+                try {
+
+                    const destination = new URL(
+                        rawLink,
+                        window.location.origin
+                    );
+
+                    if (
+                        ["https:", "http:"].includes(destination.protocol)
+                    ) {
+
+                        button.href = destination.href;
+
+                        if (destination.origin !== window.location.origin) {
+
+                            button.target = "_blank";
+                            button.rel = "noopener noreferrer";
+
+                        }
+
+                    } else {
+
+                        button.href = "#fashion";
+
+                    }
+
+                } catch (error) {
+
+                    button.href = "#fashion";
+
+                }
+
+            }
+
+            content.append(
+                eyebrow,
+                title,
+                subtitle,
+                button
             );
 
-            const safeLink = /^(https?:\/\/|\/|#)/i.test(rawLink)
-                ? escapeHTML(rawLink)
-                : "#fashion";
+            card.appendChild(content);
 
-            const background = promotion.image_url
-                ? `style="background-image: linear-gradient(0deg, rgba(8,35,23,.9), rgba(8,35,23,.12)), url('${escapeHTML(promotion.image_url)}'); background-size:cover; background-position:center;"`
-                : "";
+            container.appendChild(card);
 
-            return `
-                <article class="featured-card" ${background}>
-
-                    <div class="featured-card-content">
-
-                        <span>THE UPLIFT SELECTION</span>
-
-                        <h3>${title}</h3>
-
-                        <p>${subtitle}</p>
-
-                        <a href="${safeLink}">
-                            ${buttonText} →
-                        </a>
-
-                    </div>
-
-                </article>
-            `;
-
-        }).join("");
+        });
 
     } catch (error) {
 
