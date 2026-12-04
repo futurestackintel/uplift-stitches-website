@@ -529,12 +529,40 @@ function closeProductModal() {
 }
 
 /* IMAGE SELECTION */
-
 function handleImageSelection(event) {
 
     const file = event.target.files[0];
 
-    if (!file) return;
+    selectedImageFile = null;
+
+    if (productPreviewUrl) {
+        URL.revokeObjectURL(productPreviewUrl);
+        productPreviewUrl = null;
+    }
+
+    if (!file) {
+
+        if (editingProduct && editingProduct.image_url) {
+
+            getElement("imagePreview").innerHTML = `
+                <img
+                    src="${escapeHTML(editingProduct.image_url)}"
+                    alt="Current product image"
+                >
+            `;
+
+            getElement("imagePreview").classList.remove("hidden");
+
+        } else {
+
+            getElement("imagePreview").innerHTML = "";
+            getElement("imagePreview").classList.add("hidden");
+
+        }
+
+        return;
+
+    }
 
     const allowedTypes = [
         "image/jpeg",
@@ -544,9 +572,9 @@ function handleImageSelection(event) {
 
     if (!allowedTypes.includes(file.type)) {
 
-        alert("Please select a JPG, PNG or WebP image.");
-
         event.target.value = "";
+
+        alert("Please select a JPG, PNG or WebP image.");
 
         return;
 
@@ -554,19 +582,15 @@ function handleImageSelection(event) {
 
     if (file.size > 5 * 1024 * 1024) {
 
-        alert("Image size must not exceed 5 MB.");
-
         event.target.value = "";
+
+        alert("Image size must not exceed 5 MB.");
 
         return;
 
     }
 
     selectedImageFile = file;
-
-    if (productPreviewUrl) {
-        URL.revokeObjectURL(productPreviewUrl);
-    }
 
     productPreviewUrl = URL.createObjectURL(file);
 
@@ -580,7 +604,6 @@ function handleImageSelection(event) {
     getElement("imagePreview").classList.remove("hidden");
 
 }
-
 /* UPLOAD IMAGE */
 
 async function uploadProductImage(file) {
@@ -1125,7 +1148,37 @@ function handlePromotionImageSelection(event) {
 
     const file = event.target.files[0];
 
-    if (!file) return;
+    selectedPromotionImage = null;
+
+    if (promotionPreviewUrl) {
+        URL.revokeObjectURL(promotionPreviewUrl);
+        promotionPreviewUrl = null;
+    }
+
+    if (!file) {
+
+        if (editingPromotion && editingPromotion.image_url) {
+
+            getElement("promotionImagePreview").innerHTML = `
+                <img
+                    src="${escapeHTML(editingPromotion.image_url)}"
+                    alt="Current promotion image"
+                >
+            `;
+
+            getElement("promotionImagePreview").classList.remove("hidden");
+
+        } else {
+
+            getElement("promotionImagePreview").innerHTML = "";
+
+            getElement("promotionImagePreview").classList.add("hidden");
+
+        }
+
+        return;
+
+    }
 
     const allowedTypes = [
         "image/jpeg",
@@ -1135,9 +1188,9 @@ function handlePromotionImageSelection(event) {
 
     if (!allowedTypes.includes(file.type)) {
 
-        alert("Please select a JPG, PNG or WebP image.");
-
         event.target.value = "";
+
+        alert("Please select a JPG, PNG or WebP image.");
 
         return;
 
@@ -1145,19 +1198,15 @@ function handlePromotionImageSelection(event) {
 
     if (file.size > 5 * 1024 * 1024) {
 
-        alert("Image size must not exceed 5 MB.");
-
         event.target.value = "";
+
+        alert("Image size must not exceed 5 MB.");
 
         return;
 
     }
 
     selectedPromotionImage = file;
-
-    if (promotionPreviewUrl) {
-        URL.revokeObjectURL(promotionPreviewUrl);
-    }
 
     promotionPreviewUrl = URL.createObjectURL(file);
 
@@ -1171,7 +1220,6 @@ function handlePromotionImageSelection(event) {
     getElement("promotionImagePreview").classList.remove("hidden");
 
 }
-
 async function uploadPromotionImage(file) {
 
     const extension = file.name.split(".").pop().toLowerCase();
