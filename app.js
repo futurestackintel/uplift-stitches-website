@@ -7,8 +7,12 @@ let allProducts = [];
 /* INITIALISE SUPABASE */
 
 function initialiseSupabase() {
-    if (!window.supabase || !UPLIFT_CONFIG.supabaseUrl ||
-        !UPLIFT_CONFIG.supabaseAnonKey) {
+
+    if (
+        !window.supabase ||
+        !UPLIFT_CONFIG.supabaseUrl ||
+        !UPLIFT_CONFIG.supabaseAnonKey
+    ) {
         return;
     }
 
@@ -16,28 +20,35 @@ function initialiseSupabase() {
         UPLIFT_CONFIG.supabaseUrl,
         UPLIFT_CONFIG.supabaseAnonKey
     );
+
 }
 
 
-/* WHATSAPP ORDER LINK */
+/* SAFE HTML OUTPUT */
 
-function createWhatsAppLink(product) {
-    const message = [
-        `Hello ${business.name},`,
-        "",
-        `I am interested in: ${product.name}.`,
-        product.price ? `Listed price: ${formatPrice(product.price, product.currency)}.` : "",
-        "",
-        "Please provide more information about this product."
-    ].filter(Boolean).join("\n");
+function escapeHTML(value) {
 
-    return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
+    return String(value ?? "").replace(/[&<>"']/g, character => {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+
+    });
+
 }
 
 
 /* PRICE FORMATTING */
 
 function formatPrice(price, currency = "NGN") {
+
     const amount = Number(price);
 
     if (!Number.isFinite(amount)) {
@@ -49,32 +60,44 @@ function formatPrice(price, currency = "NGN") {
         currency: currency || "NGN",
         maximumFractionDigits: 2
     }).format(amount);
+
 }
 
 
-/* SAFE HTML OUTPUT */
+/* WHATSAPP ORDER LINK */
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
+function createWhatsAppLink(product) {
 
-        return entities[character];
-    });
+    const message = [
+        `Hello ${business.name},`,
+        "",
+        `I am interested in: ${product.name}.`,
+        product.price !== null && product.price !== undefined
+            ? `Listed price: ${formatPrice(product.price, product.currency)}.`
+            : "",
+        "",
+        "Please provide more information about this product."
+    ].filter(Boolean).join("\n");
+
+    return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
+
 }
 
 
 /* PRODUCT CARD */
 
 function createProductCard(product) {
+
     const name = escapeHTML(product.name);
-    const description = escapeHTML(product.description || "Discover this item from our collection.");
-    const category = escapeHTML(product.category || "Collection");
+
+    const description = escapeHTML(
+        product.description ||
+        "Discover this item from our collection."
+    );
+
+    const category = escapeHTML(
+        product.category || "Collection"
+    );
 
     const price = product.price !== null && product.price !== undefined
         ? formatPrice(product.price, product.currency || "NGN")
@@ -86,11 +109,12 @@ function createProductCard(product) {
                 src="${escapeHTML(product.image_url)}"
                 alt="${name}"
                 loading="lazy"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
             >
-            <div class="product-image-placeholder" style="display:none;">U</div>
+            <div class="product-image-placeholder" hidden>U</div>
         `
         : `<div class="product-image-placeholder">U</div>`;
+
+    const whatsappLink = escapeHTML(createWhatsAppLink(product));
 
     return `
         <article class="product-card">
@@ -101,19 +125,26 @@ function createProductCard(product) {
 
             <div class="product-info">
 
-                <span class="product-category">${category}</span>
+                <span class="product-category">
+                    ${category}
+                </span>
 
                 <h3>${name}</h3>
 
-                <p class="product-description">${description}</p>
+                <p class="product-description">
+                    ${description}
+                </p>
 
-                ${price ? `<strong class="product-price">${price}</strong>` : ""}
+                ${price
+                    ? `<strong class="product-price">${escapeHTML(price)}</strong>`
+                    : ""
+                }
 
                 <a
                     class="product-order"
-                    href="${createWhatsAppLink(product)}"
+                    href="${whatsappLink}"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                 >
                     ENQUIRE / ORDER →
                 </a>
@@ -122,42 +153,49 @@ function createProductCard(product) {
 
         </article>
     `;
+
 }
 
 
 /* DISPLAY PRODUCTS */
 
 function renderProducts(products, containerId) {
+
     const container = document.getElementById(containerId);
 
     if (!container) return;
 
     if (!products.length) {
+
         container.innerHTML = `
             <div class="empty-message">
                 New arrivals will be added to this collection soon.
-                Please check back or contact us on WhatsApp.
+                Please contact us on WhatsApp for available products.
             </div>
         `;
 
         return;
+
     }
 
     container.innerHTML = products
         .map(createProductCard)
         .join("");
+
 }
 
 
-/* LOAD PRODUCTS FROM SUPABASE */
+/* LOAD PRODUCTS */
 
 async function loadProducts() {
+
     if (!supabaseClient) {
         showProductError();
         return;
     }
 
     try {
+
         const { data, error } = await supabaseClient
             .from("products")
             .select("*")
@@ -170,30 +208,58 @@ async function loadProducts() {
 
         allProducts = data || [];
 
-        const fashionProducts = allProducts.filter(product =>
-            ["corporate", "casual", "girls"].includes(
-                String(product.category).toLowerCase()
-            )
-        );
-
-        const kitchenProducts = allProducts.filter(product =>
-            String(product.category).toLowerCase() === "kitchen"
-        );
-
-        renderProducts(fashionProducts, "fashionProducts");
-        renderProducts(kitchenProducts, "kitchenProducts");
+        renderFashionProducts();
+        renderKitchenProducts();
 
     } catch (error) {
+
         console.error("Unable to load products:", error);
 
         showProductError();
+
     }
+
+}
+
+
+/* FASHION COLLECTION */
+
+function renderFashionProducts(selectedCategory = "all") {
+
+    const fashionProducts = allProducts.filter(product =>
+        ["corporate", "casual", "girls"].includes(
+            String(product.category).toLowerCase()
+        )
+    );
+
+    const filteredProducts = selectedCategory === "all"
+        ? fashionProducts
+        : fashionProducts.filter(product =>
+            String(product.category).toLowerCase() === selectedCategory
+        );
+
+    renderProducts(filteredProducts, "fashionProducts");
+
+}
+
+
+/* KITCHEN COLLECTION */
+
+function renderKitchenProducts() {
+
+    const kitchenProducts = allProducts.filter(product =>
+        String(product.category).toLowerCase() === "kitchen"
+    );
+
+    renderProducts(kitchenProducts, "kitchenProducts");
+
 }
 
 
 /* PRODUCT LOADING ERROR */
 
 function showProductError() {
+
     const message = `
         <div class="empty-message">
             Our collection is being updated.
@@ -201,75 +267,241 @@ function showProductError() {
         </div>
     `;
 
-    document.getElementById("fashionProducts").innerHTML = message;
-    document.getElementById("kitchenProducts").innerHTML = message;
+    const fashion = document.getElementById("fashionProducts");
+    const kitchen = document.getElementById("kitchenProducts");
+
+    if (fashion) fashion.innerHTML = message;
+    if (kitchen) kitchen.innerHTML = message;
+
+}
+
+
+/* LOAD PROMOTIONS */
+
+async function loadPromotions() {
+
+    if (!supabaseClient) return;
+
+    const container = document.getElementById("promotionGrid");
+
+    if (!container) return;
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("site_promotions")
+            .select("*")
+            .eq("is_active", true)
+            .order("display_order", { ascending: true });
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data || !data.length) {
+            return;
+        }
+
+        container.innerHTML = data.map(promotion => {
+
+            const title = escapeHTML(promotion.title);
+            const subtitle = escapeHTML(promotion.subtitle || "");
+            const buttonText = escapeHTML(
+                promotion.button_text || "Explore Collection"
+            );
+
+            const rawLink = String(
+                promotion.button_link || "#fashion"
+            );
+
+            const safeLink = /^(https?:\/\/|\/|#)/i.test(rawLink)
+                ? escapeHTML(rawLink)
+                : "#fashion";
+
+            const background = promotion.image_url
+                ? `style="background-image: linear-gradient(0deg, rgba(8,35,23,.9), rgba(8,35,23,.12)), url('${escapeHTML(promotion.image_url)}'); background-size:cover; background-position:center;"`
+                : "";
+
+            return `
+                <article class="featured-card" ${background}>
+
+                    <div class="featured-card-content">
+
+                        <span>THE UPLIFT SELECTION</span>
+
+                        <h3>${title}</h3>
+
+                        <p>${subtitle}</p>
+
+                        <a href="${safeLink}">
+                            ${buttonText} →
+                        </a>
+
+                    </div>
+
+                </article>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        console.error("Unable to load promotions:", error);
+
+    }
+
+}
+
+
+/* LOAD TESTIMONIALS */
+
+async function loadTestimonials() {
+
+    if (!supabaseClient) return;
+
+    const container = document.getElementById("testimonialGrid");
+
+    if (!container) return;
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("testimonials")
+            .select("*")
+            .eq("is_active", true)
+            .order("display_order", { ascending: true });
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data || !data.length) {
+            return;
+        }
+
+        container.innerHTML = data.map(testimonial => {
+
+            const name = escapeHTML(testimonial.customer_name);
+            const role = escapeHTML(
+                testimonial.customer_role || "Uplift customer"
+            );
+
+            const message = escapeHTML(testimonial.message);
+
+            const initial = escapeHTML(
+                String(testimonial.customer_name || "U")
+                    .charAt(0)
+                    .toUpperCase()
+            );
+
+            return `
+                <article class="testimonial-card">
+
+                    <div class="testimonial-stars">
+                        ★★★★★
+                    </div>
+
+                    <p>${message}</p>
+
+                    <div class="testimonial-author">
+
+                        <span class="testimonial-avatar">
+                            ${initial}
+                        </span>
+
+                        <div>
+                            <strong>${name}</strong>
+                            <small>${role}</small>
+                        </div>
+
+                    </div>
+
+                </article>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        console.error("Unable to load testimonials:", error);
+
+    }
+
 }
 
 
 /* FASHION FILTERS */
 
 function initialiseFilters() {
-    const filters = document.querySelectorAll("#fashionFilters .filter-button");
+
+    const filters = document.querySelectorAll(
+        "#fashionFilters .filter-button"
+    );
 
     filters.forEach(button => {
+
         button.addEventListener("click", () => {
 
-            filters.forEach(item => item.classList.remove("active"));
+            filters.forEach(item =>
+                item.classList.remove("active")
+            );
 
             button.classList.add("active");
 
-            const selectedCategory = button.dataset.filter;
-
-            const fashionProducts = allProducts.filter(product =>
-                ["corporate", "casual", "girls"].includes(
-                    String(product.category).toLowerCase()
-                )
-            );
-
-            const filteredProducts = selectedCategory === "all"
-                ? fashionProducts
-                : fashionProducts.filter(product =>
-                    String(product.category).toLowerCase() === selectedCategory
-                );
-
-            renderProducts(filteredProducts, "fashionProducts");
+            renderFashionProducts(button.dataset.filter);
 
         });
+
     });
+
 }
 
 
 /* MOBILE NAVIGATION */
 
 function initialiseNavigation() {
+
     const toggle = document.getElementById("menuToggle");
     const navigation = document.getElementById("mainNav");
 
     if (!toggle || !navigation) return;
 
     toggle.addEventListener("click", () => {
+
         const isOpen = navigation.classList.toggle("open");
 
-        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
     });
 
     navigation.querySelectorAll("a").forEach(link => {
+
         link.addEventListener("click", () => {
+
             navigation.classList.remove("open");
+
             toggle.setAttribute("aria-expanded", "false");
+
         });
+
     });
+
 }
 
 
 /* FOOTER YEAR */
 
 function initialiseFooter() {
+
     const year = document.getElementById("currentYear");
 
     if (year) {
         year.textContent = new Date().getFullYear();
     }
+
 }
 
 
@@ -285,6 +517,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     initialiseFooter();
 
-    await loadProducts();
+    await Promise.all([
+        loadProducts(),
+        loadPromotions(),
+        loadTestimonials()
+    ]);
 
 });
