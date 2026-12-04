@@ -511,7 +511,7 @@ function closeProductModal() {
     productPreviewUrl = null;
 
     }
-
+}
 
 /* IMAGE SELECTION */
 
@@ -1016,7 +1016,7 @@ function resetPromotionForm() {
     promotionPreviewUrl = null;
 
     }
-
+}
 
 function openPromotionEditor(promotion) {
 
