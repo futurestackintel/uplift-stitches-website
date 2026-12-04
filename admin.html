@@ -119,6 +119,16 @@
                 Products
             </a>
 
+            <a href="#promotions" class="sidebar-link">
+    <span>✦</span>
+    Promotions
+</a>
+
+<a href="#testimonials" class="sidebar-link">
+    <span>♡</span>
+    Testimonials
+</a>
+
             <a href="index.html" class="sidebar-link">
                 <span>↗</span>
                 View Website
@@ -266,6 +276,241 @@
                 </div>
 
             </section>
+
+            <!-- PROMOTIONS MANAGEMENT -->
+
+<section id="promotions" class="management-section">
+
+    <div class="section-title">
+        <div>
+            <span class="eyebrow">HOMEPAGE CONTENT</span>
+            <h2>Manage Promotions</h2>
+            <p>Create beautiful promotional banners for your website.</p>
+        </div>
+    </div>
+
+    <div class="content-management-layout">
+
+        <form id="promotionForm" class="content-form">
+
+            <input type="hidden" id="promotionId">
+
+            <h3 id="promotionFormTitle">Create Promotion</h3>
+
+            <div class="form-group">
+                <label for="promotionTitle">Promotion Title *</label>
+                <input
+                    type="text"
+                    id="promotionTitle"
+                    maxlength="150"
+                    placeholder="e.g. Discover Your New Style"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="promotionSubtitle">Description</label>
+                <textarea
+                    id="promotionSubtitle"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Write a short promotional message..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="promotionButtonText">Button Text</label>
+                <input
+                    type="text"
+                    id="promotionButtonText"
+                    maxlength="60"
+                    value="Explore Collection"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="promotionButtonLink">Button Destination</label>
+                <input
+                    type="text"
+                    id="promotionButtonLink"
+                    maxlength="500"
+                    value="#fashion"
+                    placeholder="#fashion or https://example.com"
+                >
+                <small>
+                    Examples: #fashion, #kitchen or a full website address.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="promotionOrder">Display Order</label>
+                <input
+                    type="number"
+                    id="promotionOrder"
+                    min="0"
+                    value="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="promotionImage">Promotional Image</label>
+                <input
+                    type="file"
+                    id="promotionImage"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+                <small>JPG, PNG or WebP. Maximum 5 MB.</small>
+                <div id="promotionImagePreview" class="image-preview hidden"></div>
+            </div>
+
+            <label class="content-checkbox">
+                <input type="checkbox" id="promotionActive" checked>
+                Publish this promotion
+            </label>
+
+            <p id="promotionMessage" class="message" role="status"></p>
+
+            <div class="content-form-actions">
+
+                <button
+                    type="button"
+                    id="cancelPromotionButton"
+                    class="button button-secondary"
+                >
+                    Clear Form
+                </button>
+
+                <button
+                    type="submit"
+                    id="savePromotionButton"
+                    class="button button-primary"
+                >
+                    Save Promotion
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="content-list-panel">
+
+            <h3>Your Promotions</h3>
+
+            <div id="promotionList" class="managed-content-list">
+                <div class="admin-loading">Loading promotions...</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TESTIMONIAL MANAGEMENT -->
+
+<section id="testimonials" class="management-section">
+
+    <div class="section-title">
+        <div>
+            <span class="eyebrow">CUSTOMER APPRECIATION</span>
+            <h2>Manage Testimonials</h2>
+            <p>Share genuine customer experiences on your homepage.</p>
+        </div>
+    </div>
+
+    <div class="content-management-layout">
+
+        <form id="testimonialForm" class="content-form">
+
+            <input type="hidden" id="testimonialId">
+
+            <h3 id="testimonialFormTitle">Add Customer Testimonial</h3>
+
+            <div class="form-group">
+                <label for="testimonialName">Customer Name *</label>
+                <input
+                    type="text"
+                    id="testimonialName"
+                    maxlength="100"
+                    placeholder="Customer's name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="testimonialRole">Customer Description</label>
+                <input
+                    type="text"
+                    id="testimonialRole"
+                    maxlength="100"
+                    placeholder="e.g. Uplift customer"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="testimonialMessage">Customer Review *</label>
+                <textarea
+                    id="testimonialMessage"
+                    rows="5"
+                    maxlength="1000"
+                    placeholder="Enter the customer's genuine feedback..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="testimonialOrder">Display Order</label>
+                <input
+                    type="number"
+                    id="testimonialOrder"
+                    min="0"
+                    value="0"
+                >
+            </div>
+
+            <label class="content-checkbox">
+                <input type="checkbox" id="testimonialActive" checked>
+                Publish this testimonial
+            </label>
+
+            <p id="testimonialMessageStatus" class="message" role="status"></p>
+
+            <div class="content-form-actions">
+
+                <button
+                    type="button"
+                    id="cancelTestimonialButton"
+                    class="button button-secondary"
+                >
+                    Clear Form
+                </button>
+
+                <button
+                    type="submit"
+                    id="saveTestimonialButton"
+                    class="button button-primary"
+                >
+                    Save Testimonial
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="content-list-panel">
+
+            <h3>Customer Testimonials</h3>
+
+            <div id="testimonialList" class="managed-content-list">
+                <div class="admin-loading">Loading testimonials...</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
         </main>
 
