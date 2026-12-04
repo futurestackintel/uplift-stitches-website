@@ -73,19 +73,37 @@ function escapeHTML(value) {
 /* PRICE FORMATTING */
 
 function formatPrice(price, currency = "NGN") {
+function formatPrice(price, currency = "NGN") {
 
-    if (price === null || price === undefined) {
+    if (price === null || price === undefined || price === "") {
         return "Price on request";
     }
 
+    const amount = Number(price);
+
+    if (!Number.isFinite(amount)) {
+        return "Price on request";
+    }
+
+    const supportedCurrencies = [
+        "NGN",
+        "USD",
+        "GHS",
+        "KES",
+        "ZAR"
+    ];
+
+    const safeCurrency = supportedCurrencies.includes(currency)
+        ? currency
+        : "NGN";
+
     return new Intl.NumberFormat("en-NG", {
         style: "currency",
-        currency,
+        currency: safeCurrency,
         maximumFractionDigits: 2
-    }).format(Number(price));
+    }).format(amount);
 
 }
-
 
 /* AUTHENTICATION */
 
@@ -853,6 +871,46 @@ function handleProductActions(event) {
 /* ==========================================
    HOMEPAGE PROMOTION MANAGEMENT
 ========================================== */
+    /* PROMOTION LINK VALIDATION */
+
+function isValidPromotionLink(value) {
+
+    const link = String(value || "").trim();
+
+    if (!link) return false;
+
+    // Allow internal section links.
+    if (/^#[a-zA-Z][a-zA-Z0-9_-]*$/.test(link)) {
+        return true;
+    }
+
+    // Reject protocol-relative URLs.
+    if (link.startsWith("//")) {
+        return false;
+    }
+
+    // Allow safe root-relative paths.
+    if (link.startsWith("/")) {
+        return true;
+    }
+
+    try {
+
+        const destination = new URL(link);
+
+        return (
+            ["https:", "http:"].includes(destination.protocol) &&
+            !destination.username &&
+            !destination.password
+        );
+
+    } catch (error) {
+
+        return false;
+
+    }
+
+}
 
 async function loadPromotions() {
 
@@ -1198,18 +1256,17 @@ async function handlePromotionSave(event) {
 
     const buttonLink = promotionData.button_link;
 
-    if (!/^(https?:\/\/|\/|#)/i.test(buttonLink)) {
+if (!isValidPromotionLink(buttonLink)) {
 
-        showMessage(
-            message,
-            "Use a valid website address or an internal section such as #fashion.",
-            true
-        );
+    showMessage(
+        message,
+        "Enter a valid HTTP/HTTPS website address or an internal section such as #fashion.",
+        true
+    );
 
-        return;
+    return;
 
-    }
-
+}
     button.disabled = true;
 
     button.textContent = "Saving...";
