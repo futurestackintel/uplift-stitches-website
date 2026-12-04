@@ -2106,3 +2106,38 @@ textarea:focus-visible {
     }
 
 }
+
+/* ==========================================
+   OFFICIAL UPLIFT BRAND LOGO
+========================================== */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: 145px;
+    height: auto;
+    max-height: 88px;
+    object-fit: contain;
+}
+
+.footer-logo .brand-logo {
+    width: 165px;
+}
+
+@media (max-width: 760px) {
+
+    .brand-logo {
+        width: 120px;
+        max-height: 74px;
+    }
+
+    .footer-logo .brand-logo {
+        width: 150px;
+    }
+
+}
