@@ -1901,16 +1901,21 @@ textarea:focus-visible {
 ========================================== */
 
 
-/* HERO FASHION PHOTOGRAPHY */
+/* ==========================================
+   BATCH 13 — UPLIFT EDITORIAL PHOTOGRAPHY
+========================================== */
+
+
+/* HOMEPAGE HERO */
 
 .hero-image-main {
     background-image:
         linear-gradient(
             145deg,
             rgba(18, 61, 43, 0.05),
-            rgba(18, 61, 43, 0.48)
+            rgba(18, 61, 43, 0.42)
         ),
-        url("assets/images/hero-fashion.webp"),
+        url("assets/images/Gemini_Generated_Image_75nxp175nxp175nx.jpeg"),
         linear-gradient(
             135deg,
             #d5c8b3,
@@ -1919,7 +1924,7 @@ textarea:focus-visible {
         );
 
     background-size: cover;
-    background-position: center 30%;
+    background-position: 68% center;
     background-repeat: no-repeat;
 }
 
@@ -1928,16 +1933,16 @@ textarea:focus-visible {
 }
 
 
-/* FEATURED COLLECTION PHOTOGRAPHY */
+/* FEATURED COLLECTIONS */
 
 .featured-card-fashion {
     background-image:
         linear-gradient(
             0deg,
-            rgba(8, 35, 23, 0.92),
-            rgba(8, 35, 23, 0.12)
+            rgba(8, 35, 23, 0.82),
+            rgba(8, 35, 23, 0.08)
         ),
-        url("assets/images/featured-fashion.webp"),
+        url("assets/images/Gemini_Generated_Image_x5ngsmx5ngsmx5ng.jpeg"),
         linear-gradient(135deg, #315b43, #a58a65);
 
     background-size: cover;
@@ -1948,10 +1953,10 @@ textarea:focus-visible {
     background-image:
         linear-gradient(
             0deg,
-            rgba(8, 35, 23, 0.92),
-            rgba(8, 35, 23, 0.12)
+            rgba(8, 35, 23, 0.82),
+            rgba(8, 35, 23, 0.08)
         ),
-        url("assets/images/featured-kitchen.webp"),
+        url("assets/images/Gemini_Generated_Image_rtyptzrtyptzrtyp.jpeg"),
         linear-gradient(135deg, #b7a98e, #526b54);
 
     background-size: cover;
@@ -1959,30 +1964,30 @@ textarea:focus-visible {
 }
 
 
-/* COLLECTION CATEGORY PHOTOGRAPHY */
+/* COLLECTION CATEGORIES */
 
 .category-fashion {
     background-image:
         linear-gradient(
             90deg,
-            rgba(12, 40, 28, 0.88),
-            rgba(12, 40, 28, 0.12)
+            rgba(12, 40, 28, 0.78),
+            rgba(12, 40, 28, 0.08)
         ),
-        url("assets/images/category-fashion.webp"),
+        url("assets/images/Gemini_Generated_Image_uix1gmuix1gmuix1.jpeg"),
         linear-gradient(135deg, #8b7967, #c1a88b 50%, #596d57);
 
     background-size: cover;
-    background-position: center 30%;
+    background-position: center 35%;
 }
 
 .category-kitchen {
     background-image:
         linear-gradient(
             90deg,
-            rgba(12, 40, 28, 0.85),
-            rgba(12, 40, 28, 0.08)
+            rgba(12, 40, 28, 0.72),
+            rgba(12, 40, 28, 0.05)
         ),
-        url("assets/images/category-kitchen.webp"),
+        url("assets/images/Gemini_Generated_Image_5wed295wed295wed.jpeg"),
         linear-gradient(135deg, #a6a18f, #d3c8ae 50%, #77806b);
 
     background-size: cover;
@@ -1990,16 +1995,16 @@ textarea:focus-visible {
 }
 
 
-/* ABOUT SECTION PHOTOGRAPHY */
+/* ABOUT SECTION */
 
 .about-visual {
     background-image:
         linear-gradient(
             145deg,
-            rgba(18, 61, 43, 0.18),
-            rgba(18, 61, 43, 0.55)
+            rgba(18, 61, 43, 0.12),
+            rgba(18, 61, 43, 0.48)
         ),
-        url("assets/images/about-studio.webp"),
+        url("assets/images/Gemini_Generated_Image_ygus49ygus49ygus.jpeg"),
         linear-gradient(
             145deg,
             #b3a48c,
@@ -2008,7 +2013,8 @@ textarea:focus-visible {
         );
 
     background-size: cover;
-    background-position: center;
+    background-position: center 45%;
+    background-repeat: no-repeat;
 }
 
 
@@ -2061,8 +2067,8 @@ textarea:focus-visible {
 @media (max-width: 760px) {
 
     .hero-image-main {
-        background-position: center;
-    }
+    background-position: 68% center;
+}
 
     .featured-card {
         min-height: 320px;
