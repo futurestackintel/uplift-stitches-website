@@ -73,7 +73,6 @@ function escapeHTML(value) {
 /* PRICE FORMATTING */
 
 function formatPrice(price, currency = "NGN") {
-function formatPrice(price, currency = "NGN") {
 
     if (price === null || price === undefined || price === "") {
         return "Price on request";
@@ -104,8 +103,6 @@ function formatPrice(price, currency = "NGN") {
     }).format(amount);
 
 }
-
-/* AUTHENTICATION */
 
 async function verifyAdmin(user) {
 
