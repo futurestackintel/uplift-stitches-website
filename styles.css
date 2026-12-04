@@ -1852,3 +1852,46 @@ textarea:focus-visible {
     }
 
 }
+
+/* BATCH 7 — CONTACT AND BUSINESS POLISH */
+
+.contact-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.contact-card {
+    min-width: 0;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.contact-card:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.contact-card strong {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+
+    .contact-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .contact-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        padding: 25px 20px;
+    }
+
+}
