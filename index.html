@@ -1,1 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#123d2b">
+
+    <meta
+        name="description"
+        content="Discover elegant women's fashion, beautifully crafted outfits and quality kitchen essentials at Uplift Stitches & Collections, Ilorin, Nigeria."
+    >
+
+    <title>Uplift Stitches & Collections | Fashion & Lifestyle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <p>Welcome to Uplift Stitches & Collections</p>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <a href="#" class="brand">
+                <span class="brand-symbol">U</span>
+
+                <span class="brand-text">
+                    <strong>UPLIFT</strong>
+                    <small>STITCHES & COLLECTIONS</small>
+                </span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+
+                <a href="#home">Home</a>
+
+                <a href="#fashion">Fashion</a>
+
+                <a href="#kitchen">Kitchen</a>
+
+                <a href="#about">About Us</a>
+
+                <a href="#contact">Contact</a>
+
+                <a
+                    href="https://wa.me/2348140224820"
+                    class="nav-cta"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Chat With Us
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">STYLE • ELEGANCE • EVERYDAY LIVING</span>
+
+                <h1>
+                    A little more style.
+                    <span>A lot more elegance.</span>
+                </h1>
+
+                <p>
+                    Discover beautiful fashion, thoughtfully crafted outfits
+                    and quality kitchen essentials designed to elevate
+                    your everyday living.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#fashion" class="button button-primary">
+                        Explore Fashion
+                    </a>
+
+                    <a href="#kitchen" class="button button-outline">
+                        Discover Kitchen
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <span class="hero-note-line"></span>
+                    <span>Made with care. Selected with style.</span>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="hero-image-main">
+                    <div class="hero-image-caption">
+                        <span>THE UPLIFT EDIT</span>
+                        <strong>Elegance in every detail.</strong>
+                    </div>
+                </div>
+
+                <div class="hero-floating-card">
+                    <span class="floating-icon">✦</span>
+                    <div>
+                        <strong>Made for you</strong>
+                        <small>Style that feels personal</small>
+                    </div>
+                </div>
+
+                <div class="hero-decoration"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+        <section class="intro-section section-padding">
+
+            <div class="intro-label">
+                <span>WELCOME TO UPLIFT</span>
+            </div>
+
+            <div class="intro-content">
+
+                <h2>
+                    More than fashion.
+                    <span>A lifestyle of elegance.</span>
+                </h2>
+
+                <p>
+                    At Uplift Stitches & Collections, we believe that
+                    confidence begins with the things you love. From
+                    beautifully made outfits to practical kitchen essentials,
+                    we bring together style, quality and thoughtful choices
+                    for everyday living.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORY SECTION -->
+        <section class="categories-section section-padding">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">EXPLORE OUR COLLECTIONS</span>
+                    <h2>Find your kind of beautiful.</h2>
+                </div>
+
+                <p>
+                    Thoughtfully selected pieces for your wardrobe
+                    and your home.
+                </p>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="#fashion" class="category-card category-fashion">
+
+                    <div class="category-card-content">
+                        <span>01 / FASHION</span>
+                        <h3>Dress beautifully.<br>Feel confident.</h3>
+                        <strong>Explore Fashion →</strong>
+                    </div>
+
+                </a>
+
+
+                <a href="#kitchen" class="category-card category-kitchen">
+
+                    <div class="category-card-content">
+                        <span>02 / KITCHEN</span>
+                        <h3>Make everyday<br>living better.</h3>
+                        <strong>Explore Kitchen →</strong>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FASHION SECTION -->
+        <section class="collection-section section-padding" id="fashion">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">THE FASHION COLLECTION</span>
+                    <h2>Style that speaks for you.</h2>
+                </div>
+
+                <p>
+                    From the workplace to everyday moments,
+                    find outfits that express your personality.
+                </p>
+
+            </div>
+
+
+            <div class="category-pills" id="fashionFilters">
+
+                <button class="filter-button active" data-filter="all">
+                    All Fashion
+                </button>
+
+                <button class="filter-button" data-filter="corporate">
+                    Corporate Wear
+                </button>
+
+                <button class="filter-button" data-filter="casual">
+                    Casual Wear
+                </button>
+
+                <button class="filter-button" data-filter="girls">
+                    Girls' Fashion
+                </button>
+
+            </div>
+
+
+            <div class="product-grid" id="fashionProducts">
+
+                <div class="loading-message">
+                    Discovering our fashion collection...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOM OUTFIT SECTION -->
+        <section class="custom-section">
+
+            <div class="custom-content">
+
+                <span class="eyebrow">MADE WITH YOU IN MIND</span>
+
+                <h2>
+                    Have something special
+                    <span>in mind?</span>
+                </h2>
+
+                <p>
+                    Looking for an outfit made to your taste?
+                    Tell us what you have in mind and let's bring
+                    your style to life.
+                </p>
+
+                <a
+                    href="https://wa.me/2348140224820?text=Hello%20Uplift%20Stitches%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20custom%20outfit."
+                    class="button button-light"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Enquire About a Custom Outfit
+                </a>
+
+            </div>
+
+            <div class="custom-decoration">
+                <span>U</span>
+            </div>
+
+        </section>
+
+
+        <!-- KITCHEN SECTION -->
+        <section class="collection-section kitchen-section section-padding" id="kitchen">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">THE KITCHEN COLLECTION</span>
+                    <h2>Beautiful living starts at home.</h2>
+                </div>
+
+                <p>
+                    Discover kitchen essentials that bring
+                    convenience and style into your space.
+                </p>
+
+            </div>
+
+
+            <div class="product-grid" id="kitchenProducts">
+
+                <div class="loading-message">
+                    Discovering our kitchen collection...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section section-padding" id="about">
+
+            <div class="about-visual">
+                <div class="about-visual-inner">
+                    <span>THE UPLIFT PHILOSOPHY</span>
+                    <strong>Quality.<br>Creativity.<br>Confidence.</strong>
+                </div>
+            </div>
+
+
+            <div class="about-content">
+
+                <span class="eyebrow">OUR STORY</span>
+
+                <h2>
+                    Welcome to
+                    <span>Uplift Stitches & Collections.</span>
+                </h2>
+
+                <p>
+                    We bring together beautiful women's fashion,
+                    thoughtfully crafted outfits and quality kitchen
+                    essentials to make everyday living more stylish
+                    and enjoyable.
+                </p>
+
+                <p>
+                    From elegant corporate wear and comfortable casual
+                    outfits to beautiful clothing for little girls,
+                    we celebrate confidence, creativity and personal
+                    style through fashion.
+                </p>
+
+                <p>
+                    We also offer a collection of kitchen essentials
+                    designed to bring convenience and style into your home.
+                </p>
+
+                <p>
+                    Our goal is simple: to help you look good, feel
+                    confident and enjoy quality in the things you choose.
+                </p>
+
+                <div class="about-signature">
+                    <span>UPLIFT STITCHES & COLLECTIONS</span>
+                    <strong>Uplift your everyday.</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section section-padding" id="contact">
+
+            <div class="contact-heading">
+
+                <span class="eyebrow">LET'S CONNECT</span>
+
+                <h2>
+                    We'd love to
+                    <span>hear from you.</span>
+                </h2>
+
+                <p>
+                    Have a question, need help choosing an item,
+                    or want to place an order? We're just a message away.
+                </p>
+
+            </div>
+
+
+            <div class="contact-cards">
+
+                <a
+                    href="https://wa.me/2348140224820"
+                    target="_blank"
+                    rel="noopener"
+                    class="contact-card"
+                >
+                    <span class="contact-icon">✆</span>
+                    <small>WHATSAPP</small>
+                    <strong>Chat with us</strong>
+                    <span>Send us a message →</span>
+                </a>
+
+
+                <a
+                    href="https://www.tiktok.com/@uplift.stitches?_r=1&_t=ZS-9BwO7wRgJvQ"
+                    target="_blank"
+                    rel="noopener"
+                    class="contact-card"
+                >
+                    <span class="contact-icon">♪</span>
+                    <small>TIKTOK</small>
+                    <strong>Follow our journey</strong>
+                    <span>See our updates →</span>
+                </a>
+
+
+                <div class="contact-card">
+
+                    <span class="contact-icon">⌖</span>
+
+                    <small>LOCATION</small>
+
+                    <strong>Ilorin, Nigeria</strong>
+
+                    <span>Kwara State</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CTA -->
+        <section class="final-cta">
+
+            <span>YOUR STYLE. YOUR SPACE. YOUR UPLIFT.</span>
+
+            <h2>
+                Let's make everyday
+                <span>beautiful.</span>
+            </h2>
+
+            <a
+                href="https://wa.me/2348140224820"
+                target="_blank"
+                rel="noopener"
+                class="button button-light"
+            >
+                Start a Conversation
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#" class="brand footer-logo">
+                    <span class="brand-symbol">U</span>
+
+                    <span class="brand-text">
+                        <strong>UPLIFT</strong>
+                        <small>STITCHES & COLLECTIONS</small>
+                    </span>
+                </a>
+
+                <p>
+                    Uplift your wardrobe.
+                    Elevate your everyday living.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <strong>EXPLORE</strong>
+
+                <a href="#home">Home</a>
+                <a href="#fashion">Fashion</a>
+                <a href="#kitchen">Kitchen</a>
+                <a href="#about">About Us</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <strong>GET IN TOUCH</strong>
+
+                <a href="#contact">Contact Us</a>
+
+                <a
+                    href="https://wa.me/2348140224820"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    WhatsApp
+                </a>
+
+                <a
+                    href="https://www.tiktok.com/@uplift.stitches?_r=1&_t=ZS-9BwO7wRgJvQ"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    TikTok
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span>
+                Uplift Stitches & Collections. All rights reserved.
+            </p>
+
+            <span>Made with care in Ilorin, Nigeria.</span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a
+        href="https://wa.me/2348140224820"
+        class="whatsapp-float"
+        target="_blank"
+        rel="noopener"
+        aria-label="Chat with Uplift on WhatsApp"
+    >
+        <span>✆</span>
+    </a>
+
+
+</body>
+                          </html>
