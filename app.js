@@ -87,7 +87,6 @@ function createWhatsAppLink(product) {
 /* PRODUCT CARD */
 
 function createProductCard(product) {
-function createProductCard(product) {
 
     const name = escapeHTML(product.name);
 
