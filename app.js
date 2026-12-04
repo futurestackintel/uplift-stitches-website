@@ -537,9 +537,9 @@ async function loadTestimonials() {
             return `
                 <article class="testimonial-card">
 
-                    <div class="testimonial-stars">
-                        ★★★★★
-                    </div>
+                    <div class="testimonial-quote-mark" aria-hidden="true">
+    “
+</div>
 
                     <p>${message}</p>
 
