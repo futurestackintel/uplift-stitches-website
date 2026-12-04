@@ -87,6 +87,7 @@ function createWhatsAppLink(product) {
 /* PRODUCT CARD */
 
 function createProductCard(product) {
+function createProductCard(product) {
 
     const name = escapeHTML(product.name);
 
@@ -103,12 +104,28 @@ function createProductCard(product) {
         ? formatPrice(product.price, product.currency || "NGN")
         : "";
 
-    const image = product.image_url
+    const availability = product.availability || "available";
+
+    const availabilityLabels = {
+        available: "Available",
+        out_of_stock: "Currently unavailable",
+        preorder: "Available for pre-order"
+    };
+
+    const availabilityLabel = availabilityLabels[availability]
+        || "Availability on request";
+
+    const sizes = Array.isArray(product.sizes)
+        ? product.sizes.filter(Boolean)
+        : [];
+
+    const imageMarkup = product.image_url
         ? `
             <img
                 src="${escapeHTML(product.image_url)}"
                 alt="${name}"
                 loading="lazy"
+                class="product-photo"
             >
             <div class="product-image-placeholder" hidden>U</div>
         `
@@ -116,11 +133,23 @@ function createProductCard(product) {
 
     const whatsappLink = escapeHTML(createWhatsAppLink(product));
 
+    const orderLabel = availability === "out_of_stock"
+        ? "ASK ABOUT AVAILABILITY →"
+        : availability === "preorder"
+            ? "PRE-ORDER ON WHATSAPP →"
+            : "ENQUIRE / ORDER →";
+
     return `
         <article class="product-card">
 
             <div class="product-image">
-                ${image}
+
+                ${imageMarkup}
+
+                <span class="availability-badge availability-${escapeHTML(availability)}">
+                    ${escapeHTML(availabilityLabel)}
+                </span>
+
             </div>
 
             <div class="product-info">
@@ -135,6 +164,16 @@ function createProductCard(product) {
                     ${description}
                 </p>
 
+                ${sizes.length
+                    ? `
+                        <p class="product-sizes">
+                            <strong>Sizes:</strong>
+                            ${escapeHTML(sizes.join(", "))}
+                        </p>
+                    `
+                    : ""
+                }
+
                 ${price
                     ? `<strong class="product-price">${escapeHTML(price)}</strong>`
                     : ""
@@ -146,7 +185,7 @@ function createProductCard(product) {
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    ENQUIRE / ORDER →
+                    ${orderLabel}
                 </a>
 
             </div>
@@ -155,7 +194,6 @@ function createProductCard(product) {
     `;
 
 }
-
 
 /* DISPLAY PRODUCTS */
 
@@ -182,8 +220,24 @@ function renderProducts(products, containerId) {
         .map(createProductCard)
         .join("");
 
-}
+    // Replace unavailable product photos with the branded fallback.
+    container.querySelectorAll(".product-photo").forEach(image => {
 
+        image.addEventListener("error", () => {
+
+            image.hidden = true;
+
+            const fallback = image.nextElementSibling;
+
+            if (fallback) {
+                fallback.hidden = false;
+            }
+
+        }, { once: true });
+
+    });
+
+}
 
 /* LOAD PRODUCTS */
 
