@@ -6,6 +6,14 @@ let editingProduct = null;
 
 let selectedImageFile = null;
 
+let promotions = [];
+let testimonials = [];
+
+let editingPromotion = null;
+let editingTestimonial = null;
+
+let selectedPromotionImage = null;
+
 
 /* INITIALISE SUPABASE */
 
@@ -125,7 +133,11 @@ async function showAuthenticatedDashboard(user) {
     getElement("loginScreen").classList.add("hidden");
     getElement("dashboardScreen").classList.remove("hidden");
 
-    await loadProducts();
+    await Promise.all([
+    loadProducts(),
+    loadPromotions(),
+    loadTestimonials()
+]);
 
 }
 
@@ -826,6 +838,867 @@ function handleProductActions(event) {
 
 }
 
+/* ==========================================
+   HOMEPAGE PROMOTION MANAGEMENT
+========================================== */
+
+async function loadPromotions() {
+
+    const container = getElement("promotionList");
+
+    container.innerHTML = `
+        <div class="admin-loading">Loading promotions...</div>
+    `;
+
+    try {
+
+        const { data, error } = await adminSupabase
+            .from("site_promotions")
+            .select("*")
+            .order("display_order", { ascending: true });
+
+        if (error) throw error;
+
+        promotions = data || [];
+
+        renderPromotions();
+
+    } catch (error) {
+
+        console.error("Promotion loading error:", error);
+
+        container.innerHTML = `
+            <div class="admin-empty">
+                Unable to load promotions.
+            </div>
+        `;
+
+    }
+
+}
+
+
+function renderPromotions() {
+
+    const container = getElement("promotionList");
+
+    if (!promotions.length) {
+
+        container.innerHTML = `
+            <div class="admin-empty">
+                No promotions have been created yet.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML = promotions.map(promotion => {
+
+        const image = promotion.image_url
+            ? `
+                <img
+                    src="${escapeHTML(promotion.image_url)}"
+                    alt="${escapeHTML(promotion.title)}"
+                >
+            `
+            : `<div class="managed-image-placeholder">U</div>`;
+
+        return `
+            <article class="managed-content-card">
+
+                <div class="managed-content-image">
+                    ${image}
+                </div>
+
+                <div class="managed-content-details">
+
+                    <h4>${escapeHTML(promotion.title)}</h4>
+
+                    <p>
+                        ${escapeHTML(promotion.subtitle || "No description")}
+                    </p>
+
+                    <div class="product-badges">
+
+                        <span class="badge">
+                            Order: ${Number(promotion.display_order || 0)}
+                        </span>
+
+                        <span class="badge ${
+                            promotion.is_active ? "" : "hidden-badge"
+                        }">
+                            ${promotion.is_active ? "Published" : "Hidden"}
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="managed-content-actions">
+
+                    <button
+                        type="button"
+                        class="action-button"
+                        data-promotion-action="edit"
+                        data-id="${promotion.id}"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        class="action-button delete"
+                        data-promotion-action="delete"
+                        data-id="${promotion.id}"
+                    >
+                        Delete
+                    </button>
+
+                </div>
+
+            </article>
+        `;
+
+    }).join("");
+
+}
+
+
+function resetPromotionForm() {
+
+    getElement("promotionForm").reset();
+
+    getElement("promotionId").value = "";
+
+    getElement("promotionFormTitle").textContent =
+        "Create Promotion";
+
+    getElement("promotionButtonText").value =
+        "Explore Collection";
+
+    getElement("promotionButtonLink").value =
+        "#fashion";
+
+    getElement("promotionOrder").value = "0";
+
+    getElement("promotionActive").checked = true;
+
+    getElement("promotionImagePreview").innerHTML = "";
+
+    getElement("promotionImagePreview").classList.add("hidden");
+
+    getElement("promotionImage").value = "";
+
+    getElement("promotionMessage").textContent = "";
+
+    editingPromotion = null;
+
+    selectedPromotionImage = null;
+
+}
+
+
+function openPromotionEditor(promotion) {
+
+    resetPromotionForm();
+
+    editingPromotion = promotion;
+
+    getElement("promotionId").value = promotion.id;
+
+    getElement("promotionFormTitle").textContent =
+        "Edit Promotion";
+
+    getElement("promotionTitle").value = promotion.title;
+
+    getElement("promotionSubtitle").value =
+        promotion.subtitle || "";
+
+    getElement("promotionButtonText").value =
+        promotion.button_text || "Explore Collection";
+
+    getElement("promotionButtonLink").value =
+        promotion.button_link || "#fashion";
+
+    getElement("promotionOrder").value =
+        promotion.display_order ?? 0;
+
+    getElement("promotionActive").checked =
+        promotion.is_active;
+
+    if (promotion.image_url) {
+
+        getElement("promotionImagePreview").innerHTML = `
+            <img
+                src="${escapeHTML(promotion.image_url)}"
+                alt="Current promotion image"
+            >
+        `;
+
+        getElement("promotionImagePreview").classList.remove("hidden");
+
+    }
+
+    getElement("promotions").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+function handlePromotionImageSelection(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+
+        alert("Please select a JPG, PNG or WebP image.");
+
+        event.target.value = "";
+
+        return;
+
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        alert("Image size must not exceed 5 MB.");
+
+        event.target.value = "";
+
+        return;
+
+    }
+
+    selectedPromotionImage = file;
+
+    const previewUrl = URL.createObjectURL(file);
+
+    getElement("promotionImagePreview").innerHTML = `
+        <img src="${previewUrl}" alt="Selected promotion image">
+    `;
+
+    getElement("promotionImagePreview").classList.remove("hidden");
+
+}
+
+
+async function uploadPromotionImage(file) {
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    const filePath =
+        `promotions/${crypto.randomUUID()}.${extension}`;
+
+    const { error } = await adminSupabase.storage
+        .from("product-images")
+        .upload(filePath, file, {
+            cacheControl: "3600",
+            upsert: false,
+            contentType: file.type
+        });
+
+    if (error) throw error;
+
+    const { data } = adminSupabase.storage
+        .from("product-images")
+        .getPublicUrl(filePath);
+
+    return {
+        image_url: data.publicUrl,
+        image_path: filePath
+    };
+
+}
+
+
+async function handlePromotionSave(event) {
+
+    event.preventDefault();
+
+    const button = getElement("savePromotionButton");
+
+    const message = getElement("promotionMessage");
+
+    const title = getElement("promotionTitle").value.trim();
+
+    const rawOrder = getElement("promotionOrder").value;
+
+    const displayOrder = Number(rawOrder);
+
+    if (!title) {
+
+        showMessage(message, "Promotion title is required.", true);
+
+        return;
+
+    }
+
+    if (!Number.isInteger(displayOrder) || displayOrder < 0) {
+
+        showMessage(message, "Enter a valid display order.", true);
+
+        return;
+
+    }
+
+    const promotionData = {
+
+        title,
+
+        subtitle: getElement("promotionSubtitle").value.trim(),
+
+        button_text:
+            getElement("promotionButtonText").value.trim() ||
+            "Explore Collection",
+
+        button_link:
+            getElement("promotionButtonLink").value.trim() ||
+            "#fashion",
+
+        display_order: displayOrder,
+
+        is_active: getElement("promotionActive").checked
+
+    };
+
+    const buttonLink = promotionData.button_link;
+
+    if (!/^(https?:\/\/|\/|#)/i.test(buttonLink)) {
+
+        showMessage(
+            message,
+            "Use a valid website address or an internal section such as #fashion.",
+            true
+        );
+
+        return;
+
+    }
+
+    button.disabled = true;
+
+    button.textContent = "Saving...";
+
+    let uploadedImagePath = null;
+
+    try {
+
+        if (selectedPromotionImage) {
+
+            const uploaded = await uploadPromotionImage(
+                selectedPromotionImage
+            );
+
+            promotionData.image_url = uploaded.image_url;
+
+            promotionData.image_path = uploaded.image_path;
+
+            uploadedImagePath = uploaded.image_path;
+
+        }
+
+        if (editingPromotion) {
+
+            const { error } = await adminSupabase
+                .from("site_promotions")
+                .update(promotionData)
+                .eq("id", editingPromotion.id);
+
+            if (error) throw error;
+
+            if (
+                uploadedImagePath &&
+                editingPromotion.image_path
+            ) {
+
+                await deleteProductImage(
+                    editingPromotion.image_path
+                );
+
+            }
+
+        } else {
+
+            const { error } = await adminSupabase
+                .from("site_promotions")
+                .insert(promotionData);
+
+            if (error) throw error;
+
+        }
+
+        showMessage(message, "Promotion saved successfully.");
+
+        await loadPromotions();
+
+        setTimeout(resetPromotionForm, 700);
+
+    } catch (error) {
+
+        console.error("Promotion save error:", error);
+
+        if (uploadedImagePath) {
+            await deleteProductImage(uploadedImagePath);
+        }
+
+        showMessage(
+            message,
+            error.message || "Unable to save promotion.",
+            true
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "Save Promotion";
+
+    }
+
+}
+
+
+async function deletePromotion(promotionId) {
+
+    const promotion = promotions.find(
+        item => item.id === promotionId
+    );
+
+    if (!promotion) return;
+
+    if (!confirm(
+        `Delete the promotion "${promotion.title}"?`
+    )) return;
+
+    try {
+
+        const { error } = await adminSupabase
+            .from("site_promotions")
+            .delete()
+            .eq("id", promotionId);
+
+        if (error) throw error;
+
+        if (promotion.image_path) {
+
+            await deleteProductImage(promotion.image_path);
+
+        }
+
+        await loadPromotions();
+
+        if (
+            editingPromotion &&
+            editingPromotion.id === promotionId
+        ) {
+            resetPromotionForm();
+        }
+
+    } catch (error) {
+
+        console.error("Promotion deletion error:", error);
+
+        alert(error.message || "Unable to delete promotion.");
+
+    }
+
+}
+
+
+function handlePromotionActions(event) {
+
+    const button = event.target.closest(
+        "[data-promotion-action]"
+    );
+
+    if (!button) return;
+
+    const promotion = promotions.find(
+        item => item.id === button.dataset.id
+    );
+
+    if (!promotion) return;
+
+    if (button.dataset.promotionAction === "edit") {
+
+        openPromotionEditor(promotion);
+
+    }
+
+    if (button.dataset.promotionAction === "delete") {
+
+        deletePromotion(promotion.id);
+
+    }
+
+}
+
+
+/* ==========================================
+   TESTIMONIAL MANAGEMENT
+========================================== */
+
+async function loadTestimonials() {
+
+    const container = getElement("testimonialList");
+
+    container.innerHTML = `
+        <div class="admin-loading">Loading testimonials...</div>
+    `;
+
+    try {
+
+        const { data, error } = await adminSupabase
+            .from("testimonials")
+            .select("*")
+            .order("display_order", { ascending: true });
+
+        if (error) throw error;
+
+        testimonials = data || [];
+
+        renderManagedTestimonials();
+
+    } catch (error) {
+
+        console.error("Testimonial loading error:", error);
+
+        container.innerHTML = `
+            <div class="admin-empty">
+                Unable to load testimonials.
+            </div>
+        `;
+
+    }
+
+}
+
+
+function renderManagedTestimonials() {
+
+    const container = getElement("testimonialList");
+
+    if (!testimonials.length) {
+
+        container.innerHTML = `
+            <div class="admin-empty">
+                No customer testimonials have been added yet.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML = testimonials.map(testimonial => {
+
+        return `
+            <article class="managed-content-card">
+
+                <div class="testimonial-preview-avatar">
+                    ${escapeHTML(
+                        String(testimonial.customer_name || "U")
+                            .charAt(0)
+                            .toUpperCase()
+                    )}
+                </div>
+
+                <div class="managed-content-details">
+
+                    <h4>${escapeHTML(testimonial.customer_name)}</h4>
+
+                    <p>${escapeHTML(testimonial.message)}</p>
+
+                    <small>
+                        ${escapeHTML(
+                            testimonial.customer_role || "Uplift customer"
+                        )}
+                    </small>
+
+                    <div class="product-badges">
+
+                        <span class="badge">
+                            Order: ${Number(testimonial.display_order || 0)}
+                        </span>
+
+                        <span class="badge ${
+                            testimonial.is_active ? "" : "hidden-badge"
+                        }">
+                            ${testimonial.is_active ? "Published" : "Hidden"}
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="managed-content-actions">
+
+                    <button
+                        type="button"
+                        class="action-button"
+                        data-testimonial-action="edit"
+                        data-id="${testimonial.id}"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        class="action-button delete"
+                        data-testimonial-action="delete"
+                        data-id="${testimonial.id}"
+                    >
+                        Delete
+                    </button>
+
+                </div>
+
+            </article>
+        `;
+
+    }).join("");
+
+}
+
+
+function resetTestimonialForm() {
+
+    getElement("testimonialForm").reset();
+
+    getElement("testimonialId").value = "";
+
+    getElement("testimonialFormTitle").textContent =
+        "Add Customer Testimonial";
+
+    getElement("testimonialOrder").value = "0";
+
+    getElement("testimonialActive").checked = true;
+
+    getElement("testimonialMessageStatus").textContent = "";
+
+    editingTestimonial = null;
+
+}
+
+
+function openTestimonialEditor(testimonial) {
+
+    resetTestimonialForm();
+
+    editingTestimonial = testimonial;
+
+    getElement("testimonialId").value = testimonial.id;
+
+    getElement("testimonialFormTitle").textContent =
+        "Edit Testimonial";
+
+    getElement("testimonialName").value =
+        testimonial.customer_name;
+
+    getElement("testimonialRole").value =
+        testimonial.customer_role || "";
+
+    getElement("testimonialMessage").value =
+        testimonial.message;
+
+    getElement("testimonialOrder").value =
+        testimonial.display_order ?? 0;
+
+    getElement("testimonialActive").checked =
+        testimonial.is_active;
+
+    getElement("testimonials").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+async function handleTestimonialSave(event) {
+
+    event.preventDefault();
+
+    const button = getElement("saveTestimonialButton");
+
+    const message = getElement("testimonialMessageStatus");
+
+    const customerName =
+        getElement("testimonialName").value.trim();
+
+    const customerRole =
+        getElement("testimonialRole").value.trim();
+
+    const customerMessage =
+        getElement("testimonialMessage").value.trim();
+
+    const displayOrder =
+        Number(getElement("testimonialOrder").value);
+
+    if (!customerName || !customerMessage) {
+
+        showMessage(
+            message,
+            "Customer name and review are required.",
+            true
+        );
+
+        return;
+
+    }
+
+    if (!Number.isInteger(displayOrder) || displayOrder < 0) {
+
+        showMessage(message, "Enter a valid display order.", true);
+
+        return;
+
+    }
+
+    const testimonialData = {
+
+        customer_name: customerName,
+
+        customer_role: customerRole,
+
+        message: customerMessage,
+
+        display_order: displayOrder,
+
+        is_active: getElement("testimonialActive").checked
+
+    };
+
+    button.disabled = true;
+
+    button.textContent = "Saving...";
+
+    try {
+
+        if (editingTestimonial) {
+
+            const { error } = await adminSupabase
+                .from("testimonials")
+                .update(testimonialData)
+                .eq("id", editingTestimonial.id);
+
+            if (error) throw error;
+
+        } else {
+
+            const { error } = await adminSupabase
+                .from("testimonials")
+                .insert(testimonialData);
+
+            if (error) throw error;
+
+        }
+
+        showMessage(message, "Testimonial saved successfully.");
+
+        await loadTestimonials();
+
+        setTimeout(resetTestimonialForm, 700);
+
+    } catch (error) {
+
+        console.error("Testimonial save error:", error);
+
+        showMessage(
+            message,
+            error.message || "Unable to save testimonial.",
+            true
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "Save Testimonial";
+
+    }
+
+}
+
+
+async function deleteTestimonial(testimonialId) {
+
+    const testimonial = testimonials.find(
+        item => item.id === testimonialId
+    );
+
+    if (!testimonial) return;
+
+    if (!confirm(
+        `Delete the testimonial from "${testimonial.customer_name}"?`
+    )) return;
+
+    try {
+
+        const { error } = await adminSupabase
+            .from("testimonials")
+            .delete()
+            .eq("id", testimonialId);
+
+        if (error) throw error;
+
+        await loadTestimonials();
+
+        if (
+            editingTestimonial &&
+            editingTestimonial.id === testimonialId
+        ) {
+            resetTestimonialForm();
+        }
+
+    } catch (error) {
+
+        console.error("Testimonial deletion error:", error);
+
+        alert(error.message || "Unable to delete testimonial.");
+
+    }
+
+}
+
+
+function handleTestimonialActions(event) {
+
+    const button = event.target.closest(
+        "[data-testimonial-action]"
+    );
+
+    if (!button) return;
+
+    const testimonial = testimonials.find(
+        item => item.id === button.dataset.id
+    );
+
+    if (!testimonial) return;
+
+    if (button.dataset.testimonialAction === "edit") {
+
+        openTestimonialEditor(testimonial);
+
+    }
+
+    if (button.dataset.testimonialAction === "delete") {
+
+        deleteTestimonial(testimonial.id);
+
+    }
+
+                }
 
 /* EVENT LISTENERS */
 
@@ -890,7 +1763,46 @@ function initialiseAdminEvents() {
         "change",
         renderAdminProducts
     );
+/* PROMOTION EVENTS */
 
+getElement("promotionForm").addEventListener(
+    "submit",
+    handlePromotionSave
+);
+
+getElement("promotionImage").addEventListener(
+    "change",
+    handlePromotionImageSelection
+);
+
+getElement("cancelPromotionButton").addEventListener(
+    "click",
+    resetPromotionForm
+);
+
+getElement("promotionList").addEventListener(
+    "click",
+    handlePromotionActions
+);
+
+
+/* TESTIMONIAL EVENTS */
+
+getElement("testimonialForm").addEventListener(
+    "submit",
+    handleTestimonialSave
+);
+
+getElement("cancelTestimonialButton").addEventListener(
+    "click",
+    resetTestimonialForm
+);
+
+getElement("testimonialList").addEventListener(
+    "click",
+    handleTestimonialActions
+);
+    
 }
 
 
