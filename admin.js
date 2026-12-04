@@ -5,6 +5,8 @@ let products = [];
 let editingProduct = null;
 
 let selectedImageFile = null;
+let productPreviewUrl = null;
+let promotionPreviewUrl = null;
 
 let promotions = [];
 let testimonials = [];
@@ -502,7 +504,13 @@ function closeProductModal() {
 
     selectedImageFile = null;
 
-}
+    if (productPreviewUrl) {
+
+    URL.revokeObjectURL(productPreviewUrl);
+
+    productPreviewUrl = null;
+
+    }
 
 
 /* IMAGE SELECTION */
@@ -511,9 +519,7 @@ function handleImageSelection(event) {
 
     const file = event.target.files[0];
 
-    if (!file) {
-        return;
-    }
+    if (!file) return;
 
     const allowedTypes = [
         "image/jpeg",
@@ -543,16 +549,22 @@ function handleImageSelection(event) {
 
     selectedImageFile = file;
 
-    const previewUrl = URL.createObjectURL(file);
+    if (productPreviewUrl) {
+        URL.revokeObjectURL(productPreviewUrl);
+    }
+
+    productPreviewUrl = URL.createObjectURL(file);
 
     getElement("imagePreview").innerHTML = `
-        <img src="${previewUrl}" alt="Selected product image">
+        <img
+            src="${productPreviewUrl}"
+            alt="Selected product image"
+        >
     `;
 
     getElement("imagePreview").classList.remove("hidden");
 
 }
-
 
 /* UPLOAD IMAGE */
 
@@ -997,7 +1009,13 @@ function resetPromotionForm() {
 
     selectedPromotionImage = null;
 
-}
+    if (promotionPreviewUrl) {
+
+    URL.revokeObjectURL(promotionPreviewUrl);
+
+    promotionPreviewUrl = null;
+
+    }
 
 
 function openPromotionEditor(promotion) {
@@ -1082,16 +1100,22 @@ function handlePromotionImageSelection(event) {
 
     selectedPromotionImage = file;
 
-    const previewUrl = URL.createObjectURL(file);
+    if (promotionPreviewUrl) {
+        URL.revokeObjectURL(promotionPreviewUrl);
+    }
+
+    promotionPreviewUrl = URL.createObjectURL(file);
 
     getElement("promotionImagePreview").innerHTML = `
-        <img src="${previewUrl}" alt="Selected promotion image">
+        <img
+            src="${promotionPreviewUrl}"
+            alt="Selected promotion image"
+        >
     `;
 
     getElement("promotionImagePreview").classList.remove("hidden");
 
 }
-
 
 async function uploadPromotionImage(file) {
 
